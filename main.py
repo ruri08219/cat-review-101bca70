@@ -39,6 +39,11 @@ def main() -> None:
         f.write(ENTRY + "\n")
     os.chmod(tmp_path, 0o644)
     os.replace(tmp_path, "/output/entry.txt")
+    # Round-trip: the file the gate reads must be exactly the line above.
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        written = f.read()
+    if written != ENTRY + "\n":
+        raise SystemExit("entry failed round-trip verification")
 
 
 if __name__ == "__main__":
